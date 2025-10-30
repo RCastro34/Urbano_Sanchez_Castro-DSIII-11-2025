@@ -1,0 +1,93 @@
+/* Contenedor general */
+.settings-container {
+  background-color: #e6fff0;
+  min-height: 100vh;
+  padding: 30px 60px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Encabezado */
+.settings-header {
+  background: #ffffff;
+  padding: 25px 35px;
+  border-radius: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.settings-header h2 {
+  font-size: 1.8rem;
+  color: #1a3d1f;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.settings-header p {
+  color: #5f6b5d;
+  font-size: 1rem;
+}
+
+/* Contenido de configuración */
+.settings-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* Tarjetas */
+.settings-card {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 25px 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.settings-card h3 {
+  color: #1a3d1f;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+/* Grupos de inputs */
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.settings-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.settings-group input,
+.settings-group select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.settings-group input:focus,
+.settings-group select:focus {
+  border-color: #00c16a;
+  box-shadow: 0 0 4px rgba(0, 193, 106, 0.4);
+}
+
+/* Botón de guardar */
+.save-btn {
+  background-color: #00c16a;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.save-btn:hover {
+  background-color: #009c57;
+}

@@ -1,0 +1,81 @@
+/* --- Tarjetas de estadísticas (reportes) --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* más equilibrio */
+  gap: 20px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 130px; /* altura uniforme */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111;
+  font-size: 16px;
+}
+
+.stat-card .stat-number {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #444;
+}
+
+/* Bordes de color para cada tipo de tarjeta */
+.stat-card.purple { border-top: 4px solid #8b5cf6; }
+.stat-card.green { border-top: 4px solid #10b981; }
+.stat-card.orange { border-top: 4px solid #f97316; }
+.stat-card.blue { border-top: 4px solid #3b82f6; }
+
+/* --- Alineación especial para texto largo --- */
+.stat-card span,
+.stat-card small {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  text-align: center;
+  white-space: normal; /* permite saltos de línea */
+}
+/* --- Inputs de fecha visibles --- */
+.filter-item input[type="date"],
+.filter-item input {
+  color: #000 !important; /* Texto negro */
+  background-color: #fff; /* Fondo blanco */
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Color del placeholder (para dd/mm/aaaa) */
+.filter-item input::placeholder {
+  color: #333 !important;
+  opacity: 1 !important;
+}
+
+/* Para navegadores que no aplican placeholder en input[type=date] */
+.filter-item input::-webkit-datetime-edit,
+.filter-item input::-webkit-datetime-edit-text,
+.filter-item input::-webkit-datetime-edit-month-field,
+.filter-item input::-webkit-datetime-edit-day-field,
+.filter-item input::-webkit-datetime-edit-year-field {
+  color: #000 !important; /* Texto visible dentro del campo */
+}

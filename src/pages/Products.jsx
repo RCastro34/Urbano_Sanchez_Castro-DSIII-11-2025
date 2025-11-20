@@ -12,7 +12,19 @@ const Products = () => {
     categoria: "",
     cantidad: "",
     precio: "",
+    unidad: "",
   });
+
+  // 🔹 Unidades por categoría
+  const unidadesPorCategoria = {
+    Granos: "lb",
+    Aceites: "litros",
+    Lácteos: "unidades",
+    Bebidas: "litros",
+    Aseo: "unidades",
+    Enlatados: "unidades",
+    Panadería: "unidades",
+  };
 
   const categorias = [
     "Granos",
@@ -35,6 +47,7 @@ const Products = () => {
       .from("productos")
       .select("*")
       .order("id", { ascending: true });
+
     if (error) {
       console.error("❌ Error al cargar productos:", error);
     } else {
@@ -51,6 +64,7 @@ const Products = () => {
       categoria: "",
       cantidad: "",
       precio: "",
+      unidad: "",
     });
     setShowModal(true);
   };
@@ -63,7 +77,7 @@ const Products = () => {
 
   // 🔹 Guardar (insertar o actualizar)
   const handleSave = async () => {
-    const { id, nombre, categoria, cantidad, precio } = newProduct;
+    const { id, nombre, categoria, cantidad, precio, unidad } = newProduct;
 
     if (!nombre || !categoria || !cantidad || !precio) {
       alert("Por favor completa todos los campos");
@@ -74,7 +88,7 @@ const Products = () => {
       // 🔸 Actualizar producto
       const { error } = await supabase
         .from("productos")
-        .update({ nombre, categoria, cantidad, precio })
+        .update({ nombre, categoria, cantidad, precio, unidad })
         .eq("id", id);
 
       if (error) {
@@ -86,7 +100,7 @@ const Products = () => {
       // 🔸 Insertar nuevo producto
       const { data, error } = await supabase
         .from("productos")
-        .insert([{ nombre, categoria, cantidad, precio }])
+        .insert([{ nombre, categoria, cantidad, precio, unidad }])
         .select();
 
       if (error) {
@@ -112,7 +126,7 @@ const Products = () => {
     }
   };
 
-  // 🔹 Disminuir cantidad en 1 unidad
+  // 🔹 Disminuir cantidad
   const handleDecrease = async (id, cantidadActual) => {
     try {
       const nuevaCantidad = cantidadActual - 1;
@@ -128,7 +142,6 @@ const Products = () => {
 
       if (error) throw error;
 
-      // Actualiza el estado local sin recargar todo
       setProducts(
         products.map((p) =>
           p.id === id ? { ...p, cantidad: nuevaCantidad } : p
@@ -150,21 +163,26 @@ const Products = () => {
 
       <div className="table-box">
         {loading ? (
-          <p translate="no" style={{ textAlign: "center", padding: "40px", color: "#6b7280" }}>
+          <p
+            translate="no"
+            style={{ textAlign: "center", padding: "40px", color: "#6b7280" }}
+          >
             Cargando productos...
           </p>
         ) : (
           <table className="products-table">
             <thead>
               <tr>
-                <th translate="no">ID</th>
-                <th translate="no">Nombre</th>
-                <th translate="no">Categoría</th>
-                <th translate="no">Cantidad</th>
-                <th translate="no">Precio</th>
-                <th translate="no">Acciones</th>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Cantidad</th>
+                <th>Unidad</th>
+                <th>Precio</th>
+                <th>Acciones</th>
               </tr>
             </thead>
+
             <tbody>
               {products.length > 0 ? (
                 products.map((p) => (
@@ -173,7 +191,9 @@ const Products = () => {
                     <td>{p.nombre}</td>
                     <td>{p.categoria}</td>
                     <td>{p.cantidad}</td>
+                    <td>{p.unidad}</td>
                     <td>${p.precio}</td>
+
                     <td>
                       <button
                         className="btn-icon decrease"
@@ -206,7 +226,7 @@ const Products = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="6" className="empty" translate="no">
+                  <td colSpan="7" className="empty" translate="no">
                     No hay productos registrados.
                   </td>
                 </tr>
@@ -216,16 +236,17 @@ const Products = () => {
         )}
       </div>
 
-      {/* 🔹 Modal de agregar/editar */}
+      {/* Modal */}
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3 translate="no">
               {newProduct.id ? "Editar Producto" : "Agregar Nuevo Producto"}
             </h3>
+
             <div className="modal-body">
               <div className="form-group">
-                <label translate="no">Nombre:</label>
+                <label>Nombre:</label>
                 <input
                   type="text"
                   placeholder="Ej: Arroz Diana"
@@ -237,12 +258,18 @@ const Products = () => {
               </div>
 
               <div className="form-group">
-                <label translate="no">Categoría:</label>
+                <label>Categoría:</label>
                 <select
                   value={newProduct.categoria}
-                  onChange={(e) =>
-                    setNewProduct({ ...newProduct, categoria: e.target.value })
-                  }
+                  onChange={(e) => {
+                    const categoriaSeleccionada = e.target.value;
+
+                    setNewProduct({
+                      ...newProduct,
+                      categoria: categoriaSeleccionada,
+                      unidad: unidadesPorCategoria[categoriaSeleccionada] || "",
+                    });
+                  }}
                 >
                   <option value="">Selecciona una categoría</option>
                   {categorias.map((cat, index) => (
@@ -254,7 +281,10 @@ const Products = () => {
               </div>
 
               <div className="form-group">
-                <label translate="no">Cantidad:</label>
+                <label>
+                  Cantidad {newProduct.unidad ? `(${newProduct.unidad})` : ""}:
+                </label>
+
                 <input
                   type="number"
                   placeholder="0"
@@ -267,7 +297,7 @@ const Products = () => {
               </div>
 
               <div className="form-group">
-                <label translate="no">Precio:</label>
+                <label>Precio:</label>
                 <input
                   type="number"
                   placeholder="0.00"
@@ -277,6 +307,16 @@ const Products = () => {
                   onChange={(e) =>
                     setNewProduct({ ...newProduct, precio: e.target.value })
                   }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Unidad:</label>
+                <input
+                  type="text"
+                  value={newProduct.unidad}
+                  readOnly
+                  style={{ background: "#e5e7eb", color: "#374151" }}
                 />
               </div>
             </div>
